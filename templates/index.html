@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SimpleFileViewer - Kütüphane</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 50px;
+      }
+      .container {
+        max-width: 800px;
+        margin: auto;
+      }
+      .error {
+        color: red;
+      }
+      pre {
+        background: #f4f4f4;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>SimpleFileViewer - E-Kitap Görüntüleyici</h1>
+      <p>
+        Kütüphanemizdeki e-kitapları görüntülemek için dosya adını girin
+        (örneğin, sample_book.pdf):
+      </p>
+      <form method="POST" action="/view_file">
+        <input
+          type="text"
+          name="file_name"
+          placeholder="Dosya adı girin"
+          required
+        />
+        <select name="mode">
+          <option value="vulnerable">Zafiyetli Mod</option>
+          <option value="safe">Güvenli Mod</option>
+        </select>
+        <button type="submit">Dosyayı Görüntüle</button>
+      </form>
+      {% if content %}
+      <h2>Sonuç:</h2>
+      <pre>{{ content }}</pre>
+      {% endif %}
+    </div>
+  </body>
+</html>
